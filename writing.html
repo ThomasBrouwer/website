@@ -5,12 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Writing on Product Management & Machine Learning | Thomas Brouwer</title>
     <meta name="description" content="Articles, essays and thought leadership on product management, AI product development, machine learning implementation, and data-driven product strategy by Thomas Brouwer.">
-    <meta name="keywords" content="product management writing, product coaching articles, product strategy essays, AI product management, ML product management, machine learning products, AI product development, data-driven product strategy">
+    <meta name="keywords" content="product management writing, product strategy essays, AI product management, ML product management, machine learning products, AI product development, building with AI, data-driven product strategy">
     
     <!-- Security Headers -->
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
     <meta http-equiv="Strict-Transport-Security" content="max-age=31536000; includeSubDomains">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://substackapi.com https://static.cloudflareinsights.com https://js.supascribe.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://substackapi.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://substackcdn.com https://*.substack.com https://*.supascribe.com; connect-src 'self' https://substackapi.com https://*.supascribe.com; frame-src 'self' https://substackapi.com https://*.substack.com https://*.supascribe.com; object-src 'none'; base-uri 'self'; form-action 'self';">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://substackcdn.com https://*.substack.com; connect-src 'self' https://api.rss2json.com; frame-src 'self' https://*.substack.com; object-src 'none'; base-uri 'self'; form-action 'self';">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
@@ -44,23 +44,50 @@
                 <ul>
                     <li><b>Product management</b> - what are the essential product skills to be a great PM?</li>
                     <li><b>Work-life balance</b> - how can you preserve your mental health and be happier at home & work?</li>
-                    <li><b>Building a startup</b> - follow my journey  of building a product!</li>
+                    <li><b>Building with AI</b> - how to build products and prototypes with AI, agents, and machine learning</li>
                 </ul>
-                <p>You can find my twelve most recent articles below - all articles can be found on <a href="https://thomasbrouwer.substack.com">my Substack</a>. Make sure to <a href="https://thomasbrouwer.substack.com/subscribe">sign up for my newsletter</a> to be the first to receive the next writing!</p>
+                <p>You can find my ten most recent articles below - all articles can be found on <a href="https://thomasbrouwer.substack.com">my Substack</a>. Make sure to <a href="https://thomasbrouwer.substack.com/">sign up for my newsletter</a> to be the first to receive the next writing!</p>
             </div>
         </section>
         <section class="content" style="padding-top: 0rem; padding-bottom: 5rem;">
-            <!-- Feed embed code -->
-            <div data-supascribe-embed-id="786025417918" data-supascribe-feed></div>
+            <!-- Live Substack feed (rendered from RSS) -->
+            <div id="article-feed" class="article-feed">
+                <p class="article-feed-status">Loading articles…</p>
+            </div>
 
-            <!-- Supascribe Script -->
-            <script src="https://js.supascribe.com/v1/loader/M8EFn1PqTbd8v4xeRN0Mgu1CPrl1.js" async></script>
             <script>
-                fetch('/components/footer.html')
-                    .then(response => response.text())
-                    .then(data => {
-                        document.getElementById('footer-placeholder').innerHTML = data;
-                    });
+                (function () {
+                    const feedEl = document.getElementById('article-feed');
+                    const feedUrl = 'https://api.rss2json.com/v1/api.json?rss_url=' +
+                        encodeURIComponent('https://thomasbrouwer.substack.com/feed');
+
+                    function fallback() {
+                        feedEl.innerHTML = '<p class="article-feed-status">Couldn\'t load the article feed. ' +
+                            'Read all my articles on <a href="https://thomasbrouwer.substack.com">Substack</a>.</p>';
+                    }
+
+                    fetch(feedUrl)
+                        .then(r => r.json())
+                        .then(data => {
+                            if (!data.items || !data.items.length) return fallback();
+                            feedEl.innerHTML = data.items.slice(0, 10).map(item => {
+                                const date = new Date(item.pubDate).toLocaleDateString('en-GB', {
+                                    year: 'numeric', month: 'short', day: 'numeric'
+                                });
+                                const img = item.thumbnail || (item.enclosure && item.enclosure.link) || '';
+                                const snippet = (item.description || '')
+                                    .replace(/<[^>]*>/g, '').slice(0, 140).trim();
+                                return '<a class="article-card" href="' + item.link + '" target="_blank" rel="noopener">' +
+                                    (img ? '<img src="' + img + '" alt="" loading="lazy">' : '') +
+                                    '<div class="article-card-text">' +
+                                    '<h3>' + item.title + '</h3>' +
+                                    '<p>' + snippet + '&hellip;</p>' +
+                                    '<span class="article-card-date">' + date + '</span>' +
+                                    '</div></a>';
+                            }).join('');
+                        })
+                        .catch(fallback);
+                })();
             </script>
         </section>
     </main>
@@ -68,5 +95,13 @@
     <footer>
         <div id="footer-placeholder"></div>
     </footer>
+
+    <script>
+        fetch('/components/footer.html')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('footer-placeholder').innerHTML = data;
+            });
+    </script>
 </body>
 </html>
