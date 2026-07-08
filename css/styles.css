@@ -333,6 +333,137 @@ table tr {
     border: 0;
 }
 
+/* Talks list (Speaking page) */
+html {
+    scroll-behavior: smooth;
+}
+
+.talks-section {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 2rem 5rem;
+    scroll-margin-top: 6rem;
+}
+
+/* "See talks" secondary button (outlined variant of .book-call) */
+.footer-links a.see-talks {
+    background-color: transparent;
+    color: #0083b3 !important;
+    border: 1px solid #0083b3;
+    padding: calc(0.75rem - 1px) calc(1.25rem - 1px);
+    line-height: 1.2;
+}
+
+.footer-links a.see-talks:hover {
+    background-color: #0083b3;
+    color: white !important;
+}
+
+.talks-group {
+    margin-bottom: 3rem;
+}
+
+.talks-group:last-child {
+    margin-bottom: 0;
+}
+
+.talks-group-title {
+    font-size: 1.5rem;
+    color: #333;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #e8f1ff;
+}
+
+.talks-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.talk-item {
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1rem;
+    background: #f5f9ff;
+    border-radius: 12px;
+    text-indent: 0;
+}
+
+.talk-item:last-child {
+    margin-bottom: 0;
+}
+
+.talk-meta {
+    font-size: 0.95rem;
+    color: #888;
+    margin-bottom: 0.35rem;
+}
+
+.talk-meta a {
+    color: #0066cc;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.talk-meta a:hover {
+    text-decoration: underline;
+}
+
+.talk-meta .talk-date::before {
+    content: "·";
+    margin: 0 0.5rem;
+    color: #bbb;
+}
+
+.talk-title {
+    font-style: italic;
+    color: #333;
+    margin-bottom: 0.5rem;
+}
+
+.talk-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1rem;
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+.talk-links a {
+    color: #0066cc;
+    text-decoration: none;
+}
+
+.talk-links a:hover {
+    text-decoration: underline;
+}
+
+.talk-tbc {
+    color: #666;
+    font-style: italic;
+    margin: 0;
+}
+
+.talk-cta {
+    background: #fdf6ec;
+    border: 1px solid #f2e6cf;
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+    margin-top: 1rem;
+    color: #6b5f45;
+    text-indent: 0;
+}
+
+.talk-cta a {
+    color: #0066cc;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.talk-cta a:hover {
+    text-decoration: underline;
+}
+
 /* Common list styling - but exclude navigation */
 main ul li {
     margin-bottom: 0.5rem;
